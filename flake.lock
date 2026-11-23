@@ -607,6 +607,29 @@
         "type": "github"
       }
     },
+    "mic-status-c6": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ],
+        "rust-overlay": [
+          "rust-overlay"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795031936,
+        "narHash": "sha256-7gppZXavE9ou/d7a3FT4oP7GVNlWp80jJrJzyLi0Tcs=",
+        "owner": "jojowaldi",
+        "repo": "mic-status-c6",
+        "rev": "8ba2a9211d962908fc746076c11f3ef5bb30497c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jojowaldi",
+        "repo": "mic-status-c6",
+        "type": "github"
+      }
+    },
     "nix-citizen": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -1066,6 +1089,7 @@
         "homebrew-core": "homebrew-core",
         "lanzaboote": "lanzaboote_2",
         "lightcraft": "lightcraft",
+        "mic-status-c6": "mic-status-c6",
         "nix-citizen": "nix-citizen",
         "nix-darwin": "nix-darwin",
         "nix-gaming": "nix-gaming",

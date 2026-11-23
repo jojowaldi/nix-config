@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   hwOut = "alsa_output.usb-Topping_E2x2_OTG-00.analog-surround-71";
@@ -52,6 +57,10 @@ let
   }) [ "Analog 1/2" "Loopback 3/4" "Loopback 1/2" "Loopback 5/6" "Mobile IN" ];
 in
 {
+  imports = [
+    inputs.mic-status-c6.nixosModules.default
+  ];
+
   # Windows VM (USB passthrough) lowers the E2x2 hardware volume; reset to 0 dB on re-attach
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="sound", KERNEL=="controlC*", ATTRS{idVendor}=="152a", ATTRS{idProduct}=="8756", RUN+="${pkgs.alsa-utils}/bin/amixer -c %n cset name='E2x2 OTG Playback Volume' 127,127,127,127,127,127,127,127"
