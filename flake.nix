@@ -98,6 +98,12 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
       inputs.rust-overlay.follows = "rust-overlay";
     };
+
+    pipewire-recorder = {
+      url = "git+ssh://git@github.com/jojowaldi/pipewire-recorder.git?ref=main&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.flake-utils.follows = "flake-utils";
+    };
   };
 
   outputs =
