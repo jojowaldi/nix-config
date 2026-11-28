@@ -11,7 +11,11 @@
     wine
     winetricks
     gamemode
+    chiaki-ng
 
     inputs.proton.packages.${stdenv.hostPlatform.system}.default
   ];
+
+  # chiaki-ng PS5 discovery replies (broadcast, not matched by conntrack)
+  networking.firewall.allowedUDPPorts = [ 9302 9303 ];
 }
