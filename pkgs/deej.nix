@@ -81,6 +81,7 @@ buildGoModule rec {
 'var (
 	spotifyTargetVol   float32 = -1.0
 	spotifyTargetVolMu sync.RWMutex
+	spotifyTriggerCh   = make(chan struct{}, 1)
 	spotifyWatcherOnce sync.Once
 )
 
@@ -89,12 +90,31 @@ func setSpotifyTargetVolume(v float32) {
 	spotifyTargetVol = v
 	spotifyTargetVolMu.Unlock()
 	ensureSpotifyWatcherRunning()
+	select {
+	case spotifyTriggerCh <- struct{}{}:
+	default:
+	}
 }
 
 func getSpotifyTargetVolume() float32 {
 	spotifyTargetVolMu.RLock()
 	defer spotifyTargetVolMu.RUnlock()
 	return spotifyTargetVol
+}
+
+func isRecorderPlaybackSinkInput(props proto.PropList) bool {
+	if val, ok := props["pipewire_recorder.role"]; ok {
+		if strings.TrimSpace(val.String()) == "loopback-playback" {
+			return true
+		}
+	}
+	if val, ok := props["node.name"]; ok {
+		name := strings.ToLower(val.String())
+		if strings.Contains(name, "pipewire_recorder") && strings.HasSuffix(name, ".playback") {
+			return true
+		}
+	}
+	return false
 }
 
 func isSpotifySinkInput(props proto.PropList) bool {
@@ -150,7 +170,12 @@ func runSpotifyVolumeMonitor() {
 	ticker := time.NewTicker(100 * time.Millisecond)
 	defer ticker.Stop()
 
-	for range ticker.C {
+	for {
+		select {
+		case <-ticker.C:
+		case <-spotifyTriggerCh:
+		}
+
 		target := getSpotifyTargetVolume()
 		if target < 0 {
 			continue
@@ -173,8 +198,22 @@ func runSpotifyVolumeMonitor() {
 			continue
 		}
 
+		// When pipewire-recorder runs with virtual_sink enabled, steer its loopback playback
+		// stream instead of Spotify directly so Spotify stays at 100% for bit-exact recording.
+		hasRecorderLoopback := false
 		for _, info := range reply {
-			if !isSpotifySinkInput(info.Properties) {
+			if isRecorderPlaybackSinkInput(info.Properties) {
+				hasRecorderLoopback = true
+				break
+			}
+		}
+
+		for _, info := range reply {
+			if hasRecorderLoopback {
+				if !isRecorderPlaybackSinkInput(info.Properties) {
+					continue
+				}
+			} else if !isSpotifySinkInput(info.Properties) {
 				continue
 			}
 
@@ -213,6 +252,9 @@ func runSpotifyVolumeMonitor() {
 func (s *paSession) SetVolume(v float32) error {
 	if strings.Contains(strings.ToLower(s.processName), "spotify") {
 		setSpotifyTargetVolume(v)
+		// Handled by runSpotifyVolumeMonitor (routes to PipeWire Recorder Playback when active,
+		// otherwise falls back to Spotify directly).
+		return nil
 	}'
   '';
 

@@ -2,10 +2,15 @@
   pkgs,
   lib,
   hostSpec,
+  inputs,
   ...
 }:
 
 {
+  home.packages = lib.mkIf (hostSpec.hostname == "home") [
+    inputs.pipewire-recorder.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+
   services.udiskie = {
     enable = true;
     settings = {

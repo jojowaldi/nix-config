@@ -103,6 +103,9 @@ widget_type = "tailscale:tailscale"
 widget_type = "homeassistant:home"
 
 [[bar.main.end]]
+widget_type = "pipewire-recorder:recorder"
+
+[[bar.main.end]]
 widget_type = "battery"
 
 [[bar.main.end]]
@@ -327,6 +330,7 @@ enabled = [
     "tailscale",
     "kdeconnect",
     "homeassistant",
+    "pipewire-recorder",
 ]
 auto_update = "official"
 
@@ -339,8 +343,8 @@ enabled = true
 [[plugins.source]]
 name = "dev"
 kind = "dev"
-location = "/home/jojowaldi/Coding/hyprland/corona-plugins"
-enabled = false
+location = "/home/jojowaldi/code/corona-plugins"
+enabled = true
 
 [plugins.approved.homeassistant]
 source = "official"
@@ -384,6 +388,21 @@ unix = ["/run/tailscale/tailscaled.sock"]
 env = ["PATH"]
 """
 
+[plugins.approved.pipewire-recorder]
+source = "dev"
+capabilities = """
+corona = ["pipewire", "desktop", "notifications"]
+
+[clipboard]
+write = true
+
+[fs]
+execute = ["pipewire-recorder"]
+
+[process]
+env = ["PATH", "HOME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "RUST_LOG"]
+"""
+
 [plugin_settings.homeassistant]
 url = "https://home.jojowaldi.com"
 entities = ["camera.reolink_04"]
@@ -393,3 +412,6 @@ recordings = "/home/jojowaldi/Videos"
 
 [plugin_settings.tailscale]
 downloads = "/home/jojowaldi/Downloads"
+
+[plugin_settings.pipewire-recorder]
+virtualSink = true
