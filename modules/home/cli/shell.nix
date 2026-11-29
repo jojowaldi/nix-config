@@ -1,4 +1,9 @@
-{ pkgs, isLinux, ... }:
+{
+  pkgs,
+  lib,
+  isLinux,
+  ...
+}:
 
 {
   programs.bash = {
@@ -28,5 +33,17 @@
       }
     else
       { }
+  );
+
+  # nixpkgs rustup pins its store path into toolchain linker wrappers at install time;
+  # repoint them on every switch so a GC of the old rustup doesn't break linking.
+  home.activation.fixRustupLinkerWrappers = lib.mkIf isLinux (
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      for f in "$HOME"/.rustup/toolchains/*/lib/rustlib/*/bin/gcc-ld/*; do
+        [ -f "$f" ] || continue
+        run ${pkgs.gnused}/bin/sed -i -E \
+          's|/nix/store/[a-z0-9]+-rustup-[^/]+/nix-support/|${pkgs.rustup}/nix-support/|g' "$f"
+      done
+    ''
   );
 }
