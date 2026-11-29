@@ -1,9 +1,8 @@
-{ inputs, pkgs, pkgsUnstableNoCuda, ... }:
+{ pkgsUnstableNoCuda, ... }:
 
 {
   environment.systemPackages = with pkgsUnstableNoCuda; [
-    # vtk 9.5.2 is broken in current nixpkgs (PEGTL not found)
-    inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.freecad
+    freecad
     # WebKitGTK dmabuf renderer crashes on Hyprland: "Error 71 (Protocol error)"
     (symlinkJoin {
       name = "orca-slicer";

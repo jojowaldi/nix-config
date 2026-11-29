@@ -18,6 +18,7 @@ shadow = true
 popup_borders = true
 card_borders = true
 screen_corners = true
+sync_toolkits = false
 
 [wallpaper]
 path = "https://profidev.io/api/services/apod/random"
@@ -146,15 +147,15 @@ offset = 40.0
 background_opacity = 1.0
 
 [osd.kinds]
-volume = true
-brightness = true
-wifi = true
 bluetooth = true
+brightness = true
 dnd = true
-power_profile = true
-privacy = true
 keyboard_layout = true
 lock_keys = true
+power_profile = true
+privacy = true
+volume = true
+wifi = true
 
 [lockscreen]
 lock_before_suspend = true
@@ -163,6 +164,14 @@ monitor = "DP-1"
 
 [screenshot]
 filename_pattern = "screenshot-%Y-%m-%d-%H%M%S-%3f.png"
+live = false
+
+[color_picker]
+live = false
+
+[ruler]
+tolerance = 30
+live = false
 
 [window_switcher]
 current_monitor_only = false
@@ -234,6 +243,8 @@ image_retention_days = 30
 [launcher.translate]
 target = "EN"
 
+[launcher.qr]
+
 [taskbar]
 enabled = true
 icon_size = 36.0
@@ -280,6 +291,15 @@ quick_actions = [
     "dark_mode",
     "stay_awake",
     "airplane",
+]
+sliders = [
+    "output",
+    "input",
+    "brightness",
+]
+cards = [
+    "media",
+    "clock",
 ]
 
 [weather]
@@ -344,12 +364,12 @@ enabled = true
 name = "dev"
 kind = "dev"
 location = "/home/jojowaldi/code/corona-plugins"
-enabled = true
+enabled = false
 
 [plugins.approved.homeassistant]
 source = "official"
 capabilities = """
-corona = ["secrets"]
+corona = ["secrets", "dashboard"]
 
 [network]
 lan_hosts = ["${setting:url}"]
@@ -367,7 +387,22 @@ session = ["org.kde.kdeconnect"]
 execute = ["adb", "scrcpy"]
 
 [process]
-env = ["PATH", "HOME", "XDG_RUNTIME_DIR", "WAYLAND_DISPLAY", "DISPLAY"]
+env = ["PATH", "XDG_RUNTIME_DIR", "WAYLAND_DISPLAY", "DISPLAY"]
+"""
+
+[plugins.approved.pipewire-recorder]
+source = "official"
+capabilities = """
+corona = ["pipewire", "desktop", "notifications"]
+
+[clipboard]
+write = true
+
+[fs]
+execute = ["pipewire-recorder"]
+
+[process]
+env = ["PATH", "HOME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "RUST_LOG", "LANG", "LC_ALL", "LC_MESSAGES"]
 """
 
 [plugins.approved.tailscale]
@@ -388,21 +423,6 @@ unix = ["/run/tailscale/tailscaled.sock"]
 env = ["PATH"]
 """
 
-[plugins.approved.pipewire-recorder]
-source = "dev"
-capabilities = """
-corona = ["pipewire", "desktop", "notifications"]
-
-[clipboard]
-write = true
-
-[fs]
-execute = ["pipewire-recorder"]
-
-[process]
-env = ["PATH", "HOME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "RUST_LOG"]
-"""
-
 [plugin_settings.homeassistant]
 url = "https://home.jojowaldi.com"
 entities = ["camera.reolink_04"]
@@ -410,8 +430,15 @@ entities = ["camera.reolink_04"]
 [plugin_settings.kdeconnect]
 recordings = "/home/jojowaldi/Videos"
 
+[plugin_settings.pipewire-recorder]
+enrichFallback = true
+virtualSink = true
+pipewireTarget = "spotify"
+mprisPlayer = "spotify"
+outputDir = "/home/jojowaldi/Music/Spotify"
+enrichment = true
+
 [plugin_settings.tailscale]
 downloads = "/home/jojowaldi/Downloads"
 
-[plugin_settings.pipewire-recorder]
-virtualSink = true
+[plugin_secret_files]

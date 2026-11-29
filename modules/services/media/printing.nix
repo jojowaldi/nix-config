@@ -28,7 +28,20 @@
   # xerox_mfp has no network discovery, so the CLX-3180 needs its IP;
   # replaces the default xerox_mfp.conf (drops its USB ids)
   hardware.sane.extraBackends = [
-    (pkgs.writeTextDir "etc/sane.d/xerox_mfp.conf" "tcp 192.168.178.119\n")
+    # config-only: xerox_mfp is already a default backend in dll.conf
+    ((pkgs.writeTextDir "etc/sane.d/xerox_mfp.conf" "tcp 192.168.178.119\n").overrideAttrs {
+      passthru.saneBackendNames = [ ];
+    })
+  ];
+  # shortcut: nixpkgs brscan4 lacks passthru.saneBackendNames; drop once upstream sets it
+  nixpkgs.overlays = [
+    (final: prev: {
+      brscan4 = prev.brscan4.overrideAttrs (old: {
+        passthru = (old.passthru or { }) // {
+          saneBackendNames = [ "brother4" ];
+        };
+      });
+    })
   ];
   hardware.sane.brscan4 = {
     enable = true;
