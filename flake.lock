@@ -973,10 +973,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1795530998,
-        "narHash": "sha256-oShE87hjGmGyyNIwB/jfn7x7haN2fNYLxlGLgnAT5Ig=",
+        "lastModified": 1795952890,
+        "narHash": "sha256-zVt0eBEwgJ0wKUp0HTXveBLYUlMxk3LaIZpe6WAPDZM=",
         "ref": "main",
-        "rev": "8f75ff3842a0aaacaf25c89ed6f94e957b5021c6",
+        "rev": "5e82f87cefb64996f745165a77796b5ce26c5d73",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/jojowaldi/pipewire-recorder.git"
