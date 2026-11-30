@@ -114,6 +114,21 @@
         "type": "github"
       }
     },
+    "crane_3": {
+      "locked": {
+        "lastModified": 1793836618,
+        "narHash": "sha256-TREenflwEjxOSq292FYwbc3kEm7TDRtXCZRNWEdjBmg=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "79fd63528501446749c09f08cad486a58c7d173e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "custom-nixpkgs": {
       "inputs": {
         "aurora": "aurora",
@@ -1129,6 +1144,7 @@
         "proton": "proton_2",
         "rust-overlay": "rust-overlay_5",
         "silentSDDM": "silentSDDM",
+        "sonora": "sonora",
         "sops-nix": "sops-nix"
       }
     },
@@ -1255,6 +1271,31 @@
       "original": {
         "owner": "uiriansan",
         "repo": "SilentSDDM",
+        "type": "github"
+      }
+    },
+    "sonora": {
+      "inputs": {
+        "crane": "crane_3",
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ],
+        "rust-overlay": [
+          "rust-overlay"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795876270,
+        "narHash": "sha256-18ypdMujhmpV5SnHitMTUiKMQ3qiS82sOE0ZNQ3p1oo=",
+        "owner": "sonorahq",
+        "repo": "sonora",
+        "rev": "9cccee604ab561d8adc194dd8d0cf575f77d3546",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sonorahq",
+        "ref": "stable",
+        "repo": "sonora",
         "type": "github"
       }
     },

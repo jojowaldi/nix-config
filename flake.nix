@@ -104,6 +104,12 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
       inputs.flake-utils.follows = "flake-utils";
     };
+
+    sonora = {
+      url = "github:sonorahq/sonora/stable";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
   };
 
   outputs =
