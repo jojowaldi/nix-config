@@ -8,6 +8,7 @@
 {
   imports = with self.modules; [
     ./hardware-config.nix
+    ./asus-ppd.nix
     ../../spec.nix
 
     services.core.power
