@@ -31,24 +31,6 @@
   };
   networking.firewall.trustedInterfaces = [ "virbr0" ];
 
-  # shortcut: nixpkgs virtualbox-host module passes `virtualbox` but kernel module now takes
-  # `virtualboxHardened`; remove once upstream module/package agree again
-  nixpkgs.overlays = [
-    (final: prev: {
-      linuxPackages_latest = prev.linuxPackages_latest.extend (
-        kfinal: kprev: {
-          virtualbox = kprev.virtualbox // {
-            override =
-              args:
-              kprev.virtualbox.override (
-                removeAttrs args [ "virtualbox" ] // { virtualboxHardened = args.virtualbox; }
-              );
-          };
-        }
-      );
-    })
-  ];
-
   virtualisation.virtualbox = {
     host = {
       enable = true;
