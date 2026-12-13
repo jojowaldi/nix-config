@@ -15,4 +15,6 @@
     openFirewall = true;
     host = "0.0.0.0";
   };
+
+  networking.firewall.allowedTCPPorts = [ 1234 ]; # lmstudio server
 }
