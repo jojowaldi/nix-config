@@ -7,6 +7,7 @@
 {
   environment.systemPackages = with pkgs; [
     heroic
+    epic-games-launcher
     #r2modman
     wine
     winetricks
