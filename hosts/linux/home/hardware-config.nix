@@ -57,6 +57,18 @@
         "x-systemd.device-timeout=5s"
       ];
     };
+    # ex-windows ssd, steam library only
+    "/mnt/games" = {
+      device = "/dev/disk/by-id/ata-Samsung_SSD_870_QVO_4TB_S5STNF0WB04702X-part2";
+      fsType = "ntfs";
+      options = [
+        "uid=1000"
+        "gid=100"
+        "nofail"
+        "x-systemd.automount"
+        "x-systemd.device-timeout=5s"
+      ];
+    };
   };
 
   hostSpec.hyprlandMonitorConfig = builtins.readFile ./monitors.lua;
