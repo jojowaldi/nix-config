@@ -12,7 +12,7 @@
     wine
     winetricks
     gamemode
-    chiaki-ng
+    # chiaki-ng # broken: nanopb-generator wrapper breaks build (nixpkgs), re-enable after fix
 
     inputs.proton.packages.${stdenv.hostPlatform.system}.default
   ];
