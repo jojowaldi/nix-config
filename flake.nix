@@ -43,9 +43,11 @@
     };
 
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.1.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    nixos-eac.url = "github:jaxxen-dev/nixos-eac";
 
     sops-nix = {
       url = "github:mic92/sops-nix";

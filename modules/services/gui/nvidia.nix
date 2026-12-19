@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   environment.systemPackages = with pkgs; [
     cudatoolkit
@@ -9,9 +14,9 @@
     nvidia-container-toolkit
   ];
 
-  programs.nix-ld.libraries = [
-    config.boot.kernelPackages.nvidia_x11.lib32
-  ];
+  programs.nix-ld.libraries = lib.optional (
+    config.hardware.nvidia.package ? lib32
+  ) config.hardware.nvidia.package.lib32;
 
   #hardware.nvidia-container-toolkit.enable = true;
 
