@@ -16,6 +16,9 @@
     ];
   };
 
+  # per-link DNS, so Tailscale's MagicDNS doesn't override VPN (WireGuard) DNS
+  services.resolved.enable = true;
+
   systemd.services.NetworkManager-wait-online.enable = false;
   systemd.services.NetworkManager-wait-online-initrd.enable = false;
 }
