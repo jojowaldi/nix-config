@@ -1,6 +1,6 @@
 hl.bind("ALT + space", hl.dsp.exec_cmd("corona ipc launcher toggle"))
 hl.bind("SUPER + space", hl.dsp.exec_cmd("corona ipc launcher toggle"))
-hl.bind("SUPER + V", hl.dsp.exec_cmd("corona ipc launcher toggle --command clipboard"))
+hl.bind("SUPER + V", hl.dsp.exec_cmd("corona ipc launcher toggle --command clipboard:history"))
 
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("corona ipc capture screenshot"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("corona ipc capture color-picker"))
