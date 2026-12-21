@@ -45,4 +45,6 @@
   ];
 
   boot.lanzaboote.measuredBoot.enable = true;
+  # systemd-pcrlock allows max 4 generations on ESP with measured boot
+  boot.lanzaboote.configurationLimit = 4;
 }
